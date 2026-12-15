@@ -1,0 +1,11 @@
+.venv/
+.env
+report.key
+__pycache__/
+*.pyc
+node_modules/
+dist/
+reports/pdf/
+reports/encrypted/
+sessions/
+reports/*.json

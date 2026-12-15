@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+---
+# Project Rules — Dyslexia-Aware Reading Assistant
+
+11 modules:
+main.py, speech.py, aligner.py, struggle.py, attention.py,
+renderer.py, logger.py, environment.py, security.py,
+report.py, emailer.py.
+
+RULES (apply to all code generated in this project):
+
+1. Each module must be runnable and testable on its own.
+   Only main.py is allowed to import other project modules.
+   Modules NEVER import each other.
+
+2. All tunable values (thresholds, paths, model names) go in
+   config.py. Never hardcode them inline in a module.
+
+3. Any write to the SQLite database MUST go through logger.py's
+   thread-safe write function. No module writes to the DB directly.
+
+4. Every module gets a tests/test_<module>.py that runs standalone
+   and prints PASS or FAIL with a reason.
+
+5. Prefer explicit, readable code over clever abstractions.
+
+6. Use Python type hints on all function signatures.
+
+7. Never silently swallow exceptions. Print or log them clearly.
